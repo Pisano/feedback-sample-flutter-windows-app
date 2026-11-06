@@ -1,9 +1,8 @@
-# Pisano Feedback desktop SDK example
+# Pisano Feedback sample app for Windows
 
-Sample macOS and Windows app for the [Pisano Feedback desktop SDK](https://github.com/Pisano/feedback-desktop-flutter-sdk). It uses the Pisano STAGE environment. Windows builds need the [requirements](https://github.com/Pisano/feedback-desktop-flutter-sdk#requirements) listed in the SDK README.
+Sample Windows app for the [Pisano Feedback desktop SDK](https://github.com/Pisano/feedback-desktop-flutter-sdk). It uses the Pisano STAGE environment. Building it needs the [requirements](https://github.com/Pisano/feedback-desktop-flutter-sdk#requirements) listed in the SDK README: Visual Studio with the "Desktop development with C++" workload, Developer Mode turned on, and internet access for the first build. Running it needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and may have to be installed on Windows 10.
 
 ```bash
-flutter run -d macos
 flutter run -d windows
 ```
 
@@ -48,28 +47,25 @@ Copy `pisano_credentials.template.json` to `pisano_credentials.json` and fill in
 | Key | Value |
 |---|---|
 | `PISANO_CODE` | The desktop channel code |
-| `PISANO_MACOS_APPLICATION_ID`, `PISANO_MACOS_ACCESS_KEY` | The app id and access key of the macOS app in Pisano |
 | `PISANO_WINDOWS_APPLICATION_ID`, `PISANO_WINDOWS_ACCESS_KEY` | The app id and access key of the Windows app in Pisano |
 | `PISANO_WINDOWS_BUNDLE_ID` | The Windows application identifier registered in Pisano; the template already holds the example's identifier |
 
 Then run with the file:
 
 ```bash
-flutter run -d macos --dart-define-from-file=pisano_credentials.json
 flutter run -d windows --dart-define-from-file=pisano_credentials.json
 ```
 
-The API flow only works when Pisano has registered the app's identifier: on macOS the bundle identifier `com.example.pisanoFeedbackDesktopFlutterSdkExample`, on Windows the value of `PISANO_WINDOWS_BUNDLE_ID`.
+The API flow only works when Pisano has registered the value of `PISANO_WINDOWS_BUNDLE_ID` for the Windows app.
 
 `pisano_credentials.json` is ignored by git; never commit credentials. `--dart-define-from-file` compiles the values into the app, so anyone who gets a build made with it can extract them. Share such builds only with people who may see the STAGE keys.
 
 ## Integration tests
 
-`integration_test/` runs the SDK version from `pubspec.yaml` inside this app with a real WKWebView or WebView2. The survey pages and the Pisano API are local fixtures served from `127.0.0.1`, so the tests need no credentials and make no internet or STAGE calls. They cover the WebView bridge, storage that persists between surveys, the error view and Try again, the navigation allowlist, the dialog, and the API flow.
+`integration_test/` runs the SDK version from `pubspec.yaml` inside this app with a real WebView2. The survey pages and the Pisano API are local fixtures served from `127.0.0.1`, so the tests need no credentials and make no internet or STAGE calls. They cover the WebView bridge, storage that persists between surveys, the error view and Try again, the navigation allowlist, the dialog, and the API flow.
 
 ```bash
-flutter test integration_test -d macos
 flutter test integration_test -d windows
 ```
 
-All suites run from `integration_test/sdk_integration_test.dart` in one app launch. To run one suite, pass its group name, for example `--plain-name retry`. Keep the test window visible while it runs: macOS pauses the drawing of a fully covered window.
+All suites run from `integration_test/sdk_integration_test.dart` in one app launch. To run one suite, pass its group name, for example `--plain-name retry`.
